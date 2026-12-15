@@ -1,0 +1,228 @@
+/* ==========================================================================
+   DESIGN SYSTEM — WARM PAPER & CARBON INK
+   Strict Color Ban: ZERO purple, ZERO blue, ZERO red anywhere.
+   ========================================================================== */
+:root {
+  --bg: #F6F6F3;
+  --bg-nav: rgba(246, 246, 243, 0.92);
+  --surface: #FFFFFF;
+  --subtle: #ECECE7;
+  --border: #E0E0DA;
+  --border-strong: #D5D5CE;
+  --primary: #111111;
+  --on-primary: #F6F6F3;
+  --secondary: #5E5E5A;
+  --muted: #8E8E88;
+  --active: #3A5443;
+  --bronze: #8A6238;
+  --bronze-bg: #F3ECE4;
+
+  /* Floating Capsule (Matte Obsidian) */
+  --cap-bg: #111111;
+  --cap-chip-bg: #161615;
+  --cap-border: #2E2E2E;
+  --cap-fg: #F2F2EE;
+  --cap-timer: #A8A8A2;
+  --cap-cancel: #242422;
+
+  --radius-card: 12px;
+  --radius-btn: 8px;
+  --container-max: 1140px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--primary);
+  overflow-x: clip;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--primary);
+  overflow-x: clip;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+/* Monochrome Custom Scrollbar (No Browser Blue) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Keyboard Focus Accessibility — Carbon Ink Only */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 1.5px solid var(--primary);
+  outline-offset: 2px;
+}
+
+button, input, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+a, button, [role="button"] {
+  touch-action: manipulation;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.inline-mono {
+  font-size: 12px;
+}
+
+.inline-mono-sm {
+  font-size: 12.5px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+/* Shared Buttons */
+.btn-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--primary);
+  color: var(--on-primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-btn);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: opacity 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-solid:hover {
+  opacity: 0.88;
+}
+
+.btn-solid:active {
+  transform: translateY(1px);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-btn);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 9px 16px;
+  cursor: pointer;
+  transition: background-color 0.16s ease, transform 0.12s ease;
+  white-space: nowrap;
+}
+
+.btn-outline:hover {
+  background: var(--subtle);
+}
+
+.btn-outline:active {
+  transform: translateY(1px);
+}
+
+.btn-lg {
+  padding: 12px 20px;
+  font-size: 14px;
+}
+
+.btn-full {
+  width: 100%;
+  padding: 13px 18px;
+  font-size: 14px;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
